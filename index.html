@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Heart ❤️</title>
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins,sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffc3a0);
+  background-size:400% 400%;
+  animation:bgMove 12s infinite alternate;
+  overflow:hidden;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+@keyframes bgMove{
+  0%{background-position:0%}
+  100%{background-position:100%}
+}
+
+h1{
+  font-size:clamp(28px,5vw,48px);
+  margin-bottom:10px;
+  text-shadow:0 0 20px rgba(255,255,255,0.6);
+  z-index:2;
+  position:relative;
+}
+
+.timer{
+  font-size:clamp(18px,3vw,24px);
+  margin-bottom:30px; /* gap between timer and text */
+  z-index:2;
+  position:relative;
+}
+
+/* HEART AREA */
+.heartArea{
+  position:relative;
+  width:350px;
+  height:350px;
+  z-index:1;
+}
+
+/* HEART BLOOM */
+.heartBloom{
+  position:absolute;
+  font-size:20px;
+  opacity:0;
+  animation:bloom 2s forwards;
+}
+
+@keyframes bloom{
+  0%{
+    transform:scale(0);
+    opacity:0;
+  }
+  100%{
+    transform:scale(1.2);
+    opacity:1;
+  }
+}
+
+/* MESSAGE INSIDE HEART */
+.heartText{
+  position:absolute;
+  width:90%;
+  top:30%; /* slightly higher to leave space for hearts */
+  left:50%;
+  transform:translate(-50%,-30%);
+  z-index:2;
+  color:white;
+  font-size:clamp(16px,2.5vw,22px);
+  line-height:1.5;
+  pointer-events:none;
+  text-shadow:0 0 10px rgba(0,0,0,0.3);
+  opacity:0; /* initially hidden */
+  transition:1s;
+}
+
+/* FLOATING HEARTS */
+.floatHeart{
+  position:absolute;
+  font-size:20px;
+  color:#ff7f7f; /* light red heart */
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(100vh);
+    opacity:0;
+  }
+  50%{
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-10vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+<body>
+
+<h1>Thank you Chotuuu ❤️</h1>
+<div class="timer" id="timer"></div>
+
+<div class="heartArea" id="heartArea">
+ <div class="heartText" id="heartMsg">
+  Your birthday wishes made my heart so happy❤️<br>
+  Every word and thought from you brightened my day.<br><br>
+  Your love and care mean the world to me,<br>
+  and my heart keeps blooming with love for you. 💖
+</div>
+</div>
+
+<script>
+/* RELATIONSHIP START DATE */
+let startDate = new Date("2025-11-11 00:00:00");
+
+/* TIMER */
+function updateTimer(){
+  let now = new Date();
+  let diff = now - startDate;
+  let seconds = Math.floor(diff/1000);
+  let days = Math.floor(seconds/86400);
+  let years = Math.floor(days/365);
+  let hours = Math.floor((seconds%86400)/3600);
+  let minutes = Math.floor((seconds%3600)/60);
+  seconds = seconds%60;
+  document.getElementById("timer").innerHTML =
+  years+" Years "+
+  days+" Days "+
+  hours+" Hours "+
+  minutes+" Minutes "+
+  seconds+" Seconds ❤️";
+}
+setInterval(updateTimer,1000);
+updateTimer();
+
+/* HEART BLOOM IN HEART SHAPE */
+let heartArea = document.getElementById("heartArea");
+
+function createHeartShape(){
+  let n = 120; // number of hearts
+  for(let i=0;i<n;i++){
+    let t = i/n * Math.PI*2;
+    // Parametric heart equations
+    let x = 16*Math.pow(Math.sin(t),3);
+    let y = 13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+    let h = document.createElement("div");
+    h.className="heartBloom";
+    h.innerHTML = "❤️";
+    h.style.color = "#ffb3b3"; // light red
+    h.style.left = 175 + x*10 + "px";
+    h.style.top = 175 - y*10 + "px";
+    h.style.animationDelay = (i*0.03)+"s";
+    heartArea.appendChild(h);
+  }
+}
+
+/* SHOW TEXT FIRST, THEN HEARTS */
+setTimeout(()=>{
+  document.getElementById("heartMsg").style.opacity = 1; // show text
+  setTimeout(()=>{
+    createHeartShape(); // start hearts after text
+  }, 1000); // 1s delay after text
+},1000);
+
+/* FLOATING BACKGROUND HEARTS */
+function floatHeart(){
+  let h=document.createElement("div");
+  h.className="floatHeart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(15+Math.random()*20)+"px";
+  h.style.animationDuration=(4+Math.random()*3)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+setInterval(floatHeart,500);
+</script>
+
+</body>
+</html>
